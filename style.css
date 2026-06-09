@@ -1,0 +1,497 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Segoe UI, Arial, sans-serif;
+    background: linear-gradient(to right, #1c2b36, #243b55);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+header p {
+    margin: 5px;
+}
+
+#connectionStatus {
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+.hero img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    opacity: 0.7;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.status-card #status {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #00ff9d;
+}
+
+#arduinoWarn,
+#arduinoState,
+#failureProb,
+#riskLevel {
+    font-weight: bold;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+th {
+    background: #111;
+}
+
+.value {
+    font-weight: bold;
+}
+
+.normal {
+    color: #00ff9d;
+}
+
+.warning {
+    color: #ffcc00;
+}
+
+.critical {
+    color: #ff4444;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 0.6s ease;
+}
+
+.clear-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    background: #ff4444;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    background: #cc0000;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #111;
+    margin-top: 20px;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+.full-card {
+    grid-column: 1 / -1;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.sensor-chart-card {
+    background: linear-gradient(145deg, #151515, #252525);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 280px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.chart-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.chart-card-header span {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+.chart-card-header strong {
+    color: #00ff9d;
+    font-size: 1.05rem;
+    white-space: nowrap;
+}
+
+.sensor-chart-card canvas {
+    width: 100% !important;
+    height: 220px !important;
+}
+
+
+
+
+/* ==========================
+   Top-row health distribution
+   ========================== */
+
+.health-card {
+    min-height: 235px;
+}
+
+.health-chart-panel {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) minmax(115px, 0.9fr);
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.health-chart-wrap {
+    height: 165px;
+    min-width: 0;
+}
+
+.health-chart-wrap canvas {
+    width: 100% !important;
+    height: 165px !important;
+}
+
+.health-stats {
+    display: grid;
+    gap: 8px;
+}
+
+.health-stat {
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.health-stat span {
+    display: block;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 0.72rem;
+    margin-bottom: 3px;
+}
+
+.health-stat strong {
+    font-size: 1.05rem;
+}
+
+.normal-stat strong {
+    color: #00ff9d;
+}
+
+.warning-stat strong {
+    color: #ff4444;
+}
+
+.ratio-stat strong {
+    color: #ffcc00;
+}
+
+/* Force individual trends into 3 graphs per row on desktop */
+.chart-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ==========================
+   Clean responsive monitoring cards
+   ========================== */
+
+.table-container {
+    overflow: visible;
+}
+
+.monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.monitor-tile {
+    position: relative;
+    overflow: hidden;
+    min-height: 145px;
+    padding: 16px;
+    border-radius: 16px;
+    background: radial-gradient(circle at top right, rgba(0, 255, 157, 0.12), transparent 35%),
+                linear-gradient(145deg, #171717, #252525);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 22px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.monitor-tile::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -35px;
+    bottom: -35px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sensor-name {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+    letter-spacing: 0.3px;
+}
+
+.monitor-tile .value {
+    margin-top: 10px;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1;
+    color: #ffffff;
+}
+
+.monitor-tile .unit {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.82rem;
+}
+
+.monitor-tile .status {
+    width: fit-content;
+    margin-top: 14px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.monitor-tile .status.normal {
+    background: rgba(0, 255, 157, 0.12);
+}
+
+.monitor-tile .status.warning {
+    background: rgba(255, 204, 0, 0.13);
+}
+
+.monitor-tile .status.critical {
+    background: rgba(255, 68, 68, 0.15);
+}
+
+/* ==========================
+   Cleaner alert history
+   ========================== */
+
+.alert-card {
+    background: linear-gradient(145deg, #181818, #232323);
+}
+
+.alert-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.alert-header h2 {
+    margin: 0 0 4px 0;
+}
+
+.alert-header p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+.alert-log-list {
+    display: grid;
+    gap: 10px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.alert-log-list::-webkit-scrollbar {
+    width: 7px;
+}
+
+.alert-log-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+}
+
+.alert-log-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+}
+
+.alert-log-item {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) 1fr;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.alert-log-item.warning {
+    border-left: 4px solid #ffcc00;
+}
+
+.alert-log-item.critical {
+    border-left: 4px solid #ff4444;
+}
+
+.log-main {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.log-severity {
+    font-weight: 800;
+    color: #ffcc00;
+    letter-spacing: 0.4px;
+}
+
+.alert-log-item.critical .log-severity {
+    color: #ff4444;
+}
+
+.log-time {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.82rem;
+}
+
+.log-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 8px;
+}
+
+.log-values span {
+    padding: 8px 9px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.log-values b {
+    color: #ffffff;
+}
+
+.empty-log {
+    padding: 28px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.56);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+@media (max-width: 760px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .alert-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .alert-log-item {
+        grid-template-columns: 1fr;
+    }
+
+    .health-chart-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+@media (max-width: 1200px) {
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
